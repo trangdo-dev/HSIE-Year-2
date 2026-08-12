@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workers in the Community - Grade 2 HSIE & English Interactive</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for Kid-Friendly Typography -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;800;900&display=swap');
+        
+        body {
+            font-family: 'Fredoka', 'Nunito', sans-serif;
+            background-color: #f0fdf4;
+        }
+        
+        .tab-active {
+            background-color: #0d9488 !important;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .card-bounce {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-bounce:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Confetti animation keyframes for celebrating correct answers */
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .animate-pop {
+            animation: pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-gray-800">
+
+    <!-- TOP HEADER -->
+    <header class="bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-yellow-400 text-teal-900 p-2 rounded-2xl shadow-md">
+                    <i class="fa-solid fa-people-carry-box text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold tracking-wide">Workers in the Community</h1>
+                    <p class="text-xs text-teal-100 font-sans">Grade 2 HSIE & English Learning Hub</p>
+                </div>
+            </div>
+
+            <!-- Score / Star Counter -->
+            <div class="flex items-center space-x-2 bg-teal-800/60 px-4 py-1.5 rounded-full border border-teal-400/30">
+                <i class="fa-solid fa-star text-yellow-300 text-lg"></i>
+                <span id="star-count" class="font-bold text-lg text-yellow-300">0</span>
+                <span class="text-xs text-teal-200 uppercase tracking-wider font-semibold">Stars</span>
+            </div>
+        </div>
+
+        <!-- MAIN NAVIGATION TABS -->
+        <div class="max-w-6xl mx-auto px-4 pt-2 pb-3 flex space-x-2 overflow-x-auto">
+            <button onclick="switchSection('sec1')" id="btn-sec1" class="tab-btn tab-active px-5 py-2.5 rounded-xl font-bold text-sm md:text-base bg-white/20 hover:bg-white/30 transition flex items-center gap-2 whitespace-nowrap">
+                <i class="fa-solid fa-city"></i> Weeks 1–3: Present Workers
+            </button>
+            <button onclick="switchSection('sec2')" id="btn-sec2" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm md:text-base bg-white/10 hover:bg-white/20 transition flex items-center gap-2 text-teal-100 whitespace-nowrap">
+                <i class="fa-solid fa-hourglass-half"></i> Weeks 4–6: Jobs Long Ago
+            </button>
+            <button onclick="switchSection('sec3')" id="btn-sec3" class="tab-btn px-5 py-2.5 rounded-xl font-bold text-sm md:text-base bg-white/10 hover:bg-white/20 transition flex items-center gap-2 text-teal-100 whitespace-nowrap">
+                <i class="fa-solid fa-rocket"></i> Weeks 7–9: Future Jobs
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full">
+
+        <!-- ================================================================= -->
+        <!-- SECTION 1: PRESENT WORKERS (WEEKS 1-3)                            -->
+        <!-- ================================================================= -->
+        <section id="sec1" class="content-section space-y-8">
+            <!-- Section Header Banner -->
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 text-white p-6 rounded-3xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="bg-yellow-400 text-teal-900 font-extrabold text-xs uppercase px-3 py-1 rounded-full">Unit 1 Focus</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-1">Community Helpers Today</h2>
+                    <p class="text-teal-50 text-sm md:text-base mt-1">Discover common jobs, what workers do, and the tools they use every day!</p>
+                </div>
+                <i class="fa-solid fa-user-doctor text-6xl text-teal-200/50 hidden md:block"></i>
+            </div>
+
+            <!-- Activity 1.1: Interactive Worker Profiles -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-emerald-100 text-emerald-700 p-2 rounded-xl"><i class="fa-solid fa-id-card text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 1: Worker Spotlight Profiles</h3>
+                        <p class="text-xs text-gray-500">Click on any worker card to read their profile and learn what they do!</p>
+                    </div>
+                </div>
+                <div id="worker-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- JavaScript Populates Profile Cards Here -->
+                </div>
+            </div>
+
+            <!-- Activity 1.2: Tool Matching Game -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-teal-100 text-teal-700 p-2 rounded-xl"><i class="fa-solid fa-toolbox text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 2: Which Tool Belongs to Whom?</h3>
+                        <p class="text-xs text-gray-500">Select the correct tool used by each community worker.</p>
+                    </div>
+                </div>
+                <div id="tool-match-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- JavaScript Populates Tool Matching Here -->
+                </div>
+            </div>
+
+            <!-- Activity 1.3: Comprehension Reading Quiz -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-yellow-100 text-yellow-800 p-2 rounded-xl"><i class="fa-solid fa-circle-question text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 3: Who Helps Us? Reading Quiz</h3>
+                        <p class="text-xs text-gray-500">Read each description and choose the correct community helper.</p>
+                    </div>
+                </div>
+                <div id="present-quiz-container" class="space-y-6">
+                    <!-- JavaScript Populates Quiz Here -->
+                </div>
+            </div>
+
+            <!-- Activity 1.4: Sentence Unscramble -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-emerald-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-blue-100 text-blue-700 p-2 rounded-xl"><i class="fa-solid fa-arrow-down-a-z text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 4: Community Sentence Builder</h3>
+                        <p class="text-xs text-gray-500">Click the words in the right order to form a complete sentence!</p>
+                    </div>
+                </div>
+                <div id="sentence-builder-container" class="space-y-6">
+                    <!-- JavaScript Populates Sentence Builders -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================================================================= -->
+        <!-- SECTION 2: JOBS LONG AGO (WEEKS 4-6)                              -->
+        <!-- ================================================================= -->
+        <section id="sec2" class="content-section hidden space-y-8">
+            <!-- Section Header Banner -->
+            <div class="bg-gradient-to-r from-amber-500 to-orange-600 text-white p-6 rounded-3xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="bg-yellow-300 text-amber-950 font-extrabold text-xs uppercase px-3 py-1 rounded-full">Unit 2 Focus</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-1">Jobs from the Past</h2>
+                    <p class="text-amber-50 text-sm md:text-base mt-1">Explore how occupations, tools, and technology have changed over time!</p>
+                </div>
+                <i class="fa-solid fa-clock-rotate-left text-6xl text-amber-200/50 hidden md:block"></i>
+            </div>
+
+            <!-- Activity 2.1: Past vs Present Comparison -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-amber-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-amber-100 text-amber-800 p-2 rounded-xl"><i class="fa-solid fa-right-left text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 1: Then and Now Comparison</h3>
+                        <p class="text-xs text-gray-500">Examine how community roles transformed from the past to the present.</p>
+                    </div>
+                </div>
+                <div id="past-present-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- JavaScript Populates Past vs Present -->
+                </div>
+            </div>
+
+            <!-- Activity 2.2: Historical Tool Detective -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-amber-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-orange-100 text-orange-800 p-2 rounded-xl"><i class="fa-solid fa-magnifying-glass-location text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 2: Historical Tool Detective</h3>
+                        <p class="text-xs text-gray-500">Look at these old artifacts. Can you guess which worker used them?</p>
+                    </div>
+                </div>
+                <div id="ancient-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- JavaScript Populates Ancient Tools -->
+                </div>
+            </div>
+
+            <!-- Activity 2.3: True or False Time Machine -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-amber-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-red-100 text-red-700 p-2 rounded-xl"><i class="fa-solid fa-toggle-on text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 3: History Time Machine (True or False)</h3>
+                        <p class="text-xs text-gray-500">Test your knowledge about life and work long ago!</p>
+                    </div>
+                </div>
+                <div id="tf-quiz-container" class="space-y-4">
+                    <!-- JavaScript Populates True/False -->
+                </div>
+            </div>
+
+            <!-- Activity 2.4: Past Vocabulary Word Bank Fill -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-amber-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-emerald-100 text-emerald-800 p-2 rounded-xl"><i class="fa-solid fa-file-pen text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 4: History Detective Paragraph</h3>
+                        <p class="text-xs text-gray-500">Select the correct vocabulary words to complete the historical reflection.</p>
+                    </div>
+                </div>
+                <div id="fill-blanks-container" class="bg-amber-50/50 p-6 rounded-2xl border border-amber-200">
+                    <!-- JavaScript Populates Fill in the Blanks -->
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ================================================================= -->
+        <!-- SECTION 3: FUTURE JOBS (WEEKS 7-9)                                -->
+        <!-- ================================================================= -->
+        <section id="sec3" class="content-section hidden space-y-8">
+            <!-- Section Header Banner -->
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 text-white p-6 rounded-3xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="bg-yellow-300 text-purple-950 font-extrabold text-xs uppercase px-3 py-1 rounded-full">Unit 3 Focus</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold mt-1">Jobs of the Future</h2>
+                    <p class="text-purple-100 text-sm md:text-base mt-1">Imagine 50 years into the future with robots, space exploration, and clean energy!</p>
+                </div>
+                <i class="fa-solid fa-robot text-6xl text-purple-200/50 hidden md:block"></i>
+            </div>
+
+            <!-- Activity 3.1: Future Job Explorer -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-purple-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-purple-100 text-purple-800 p-2 rounded-xl"><i class="fa-solid fa-shuttle-space text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 1: Future Job Gallery</h3>
+                        <p class="text-xs text-gray-500">Explore creative careers that might exist in the future!</p>
+                    </div>
+                </div>
+                <div id="future-jobs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- JavaScript Populates Future Jobs -->
+                </div>
+            </div>
+
+            <!-- Activity 3.2: Invent Your Future Job Studio -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-purple-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-indigo-100 text-indigo-800 p-2 rounded-xl"><i class="fa-solid fa-wand-magic-sparkles text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 2: Invent Your Own Future Job!</h3>
+                        <p class="text-xs text-gray-500">Design an exciting job for the year 2075 and generate your official Worker ID Badge!</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                    <!-- Form -->
+                    <form id="future-job-form" onsubmit="generateBadge(event)" class="bg-purple-50/60 p-5 rounded-2xl border border-purple-200 space-y-4">
+                        <div>
+                            <label class="block font-bold text-xs uppercase text-purple-900 mb-1">Your Name / Student Name</label>
+                            <input type="text" id="badge-student" required placeholder="e.g. Alex Smith" class="w-full p-2.5 rounded-xl border border-purple-300 focus:ring-2 focus:ring-purple-500 outline-none text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-xs uppercase text-purple-900 mb-1">Future Job Title</label>
+                            <input type="text" id="badge-title" required placeholder="e.g. Underwater Trash Cleaner Robot Mechanic" class="w-full p-2.5 rounded-xl border border-purple-300 focus:ring-2 focus:ring-purple-500 outline-none text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-xs uppercase text-purple-900 mb-1">Tools & Technology Used</label>
+                            <input type="text" id="badge-tools" required placeholder="e.g. AI Scanner, Solar Jetpack, Laser Cutter" class="w-full p-2.5 rounded-xl border border-purple-300 focus:ring-2 focus:ring-purple-500 outline-none text-sm font-semibold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-xs uppercase text-purple-900 mb-1">How Does This Job Help the Community?</label>
+                            <textarea id="badge-purpose" required rows="2" placeholder="e.g. It keeps our ocean clean so sea animals stay safe!" class="w-full p-2.5 rounded-xl border border-purple-300 focus:ring-2 focus:ring-purple-500 outline-none text-sm font-semibold"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-extrabold py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-id-badge"></i> Create Future Worker Badge!
+                        </button>
+                    </form>
+
+                    <!-- Preview Badge Display -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div id="badge-preview" class="w-full max-w-md bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 text-white p-6 rounded-3xl shadow-2xl border-4 border-yellow-400 relative overflow-hidden text-center hidden">
+                            <div class="absolute -top-10 -right-10 w-32 h-32 bg-yellow-400/20 rounded-full blur-xl"></div>
+                            <div class="flex justify-between items-center border-b border-purple-400/40 pb-3 mb-4">
+                                <span class="text-xs font-bold tracking-widest text-yellow-300 uppercase"><i class="fa-solid fa-shield-halved"></i> Official Future Worker ID</span>
+                                <span class="text-xs text-purple-200">YEAR 2075</span>
+                            </div>
+                            <div class="w-20 h-20 bg-purple-700/80 rounded-full mx-auto flex items-center justify-center text-3xl text-yellow-300 border-2 border-yellow-300 mb-3 shadow-inner">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <h4 id="prev-student" class="text-lg font-extrabold text-white">Student Name</h4>
+                            <p id="prev-title" class="text-base font-bold text-yellow-300 mt-1">Job Title</p>
+                            <div class="mt-4 bg-white/10 p-3 rounded-xl text-left text-xs space-y-1.5 border border-white/10">
+                                <p><strong class="text-purple-200"><i class="fa-solid fa-screwdriver-wrench"></i> Tools:</strong> <span id="prev-tools" class="text-gray-100"></span></p>
+                                <p><strong class="text-purple-200"><i class="fa-solid fa-heart"></i> Community Impact:</strong> <span id="prev-purpose" class="text-gray-100"></span></p>
+                            </div>
+                            <div class="mt-4 pt-2 border-t border-purple-400/30 flex justify-between items-center text-[10px] text-purple-300">
+                                <span>Verified by Class 2 HSIE</span>
+                                <span><i class="fa-solid fa-qrcode"></i> ID-2075-FUTURE</span>
+                            </div>
+                        </div>
+                        <div id="badge-placeholder" class="text-center p-8 bg-gray-50 rounded-2xl border-2 border-dashed border-gray-300 w-full">
+                            <i class="fa-solid fa-id-badge text-4xl text-gray-300 mb-2"></i>
+                            <p class="text-sm font-semibold text-gray-500">Fill out the form to generate your official ID badge here!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity 3.3: Future Technology Classroom Poll -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-purple-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-indigo-100 text-indigo-800 p-2 rounded-xl"><i class="fa-solid fa-square-poll-vertical text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 3: Classroom Future Predictions Poll</h3>
+                        <p class="text-xs text-gray-500">Vote on how you think technology will shape future jobs!</p>
+                    </div>
+                </div>
+                <div id="future-polls-container" class="space-y-6">
+                    <!-- JavaScript Populates Polls -->
+                </div>
+            </div>
+
+            <!-- Activity 3.4: Future Vocabulary Matcher -->
+            <div class="bg-white p-6 rounded-3xl shadow-md border-2 border-purple-100">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="bg-pink-100 text-pink-700 p-2 rounded-xl"><i class="fa-solid fa-book-bookmark text-xl"></i></span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800">Activity 4: Future Tech Vocabulary Match</h3>
+                        <p class="text-xs text-gray-500">Match each future term with its correct definition.</p>
+                    </div>
+                </div>
+                <div id="future-vocab-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- JavaScript Populates Vocabulary -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-teal-900 text-teal-200 py-6 text-center text-sm border-t border-teal-800 mt-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <p class="font-bold text-white mb-1">Grade 2 HSIE Interactive Learning Hub — Workers in the Community</p>
+            <p class="text-xs text-teal-300">Designed for English & History Curriculum (HT1-1, HT1-2, HT1-3, HT1-4)</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Worker Spotlight Profile Details -->
+    <div id="profile-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-pop border-4 border-teal-500">
+            <button onclick="closeProfileModal()" class="absolute top-4 right-4 bg-gray-100 text-gray-600 hover:bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center font-bold">✕</button>
+            <img id="modal-img" src="" class="w-full h-48 object-cover rounded-2xl mb-4 border border-gray-200 shadow-sm">
+            <h3 id="modal-title" class="text-2xl font-extrabold text-teal-800 mb-1"></h3>
+            <span id="modal-role" class="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"></span>
+            <div class="mt-4 space-y-2 text-sm text-gray-700">
+                <p><strong><i class="fa-solid fa-briefcase text-teal-600"></i> What they do:</strong> <span id="modal-desc"></span></p>
+                <p><strong><i class="fa-solid fa-screwdriver-wrench text-teal-600"></i> Key Tools:</strong> <span id="modal-tools"></span></p>
+                <p><strong><i class="fa-solid fa-heart-pulse text-teal-600"></i> Why they are important:</strong> <span id="modal-importance"></span></p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- JavaScript Application Code & Question Data Objects -->
+    <script>
+        // =========================================================================
+        // DATA STRUCTURES (JAVASCRIPT ARRAY OF OBJECTS FOR FUTURE EXPANSION)
+        // =========================================================================
+
+        // --- SECTION 1 DATA (WEEKS 1-3: PRESENT WORKERS) ---
+        const PRESENT_WORKERS = [
+            {
+                id: "nurse",
+                title: "Nurse & Doctor",
+                category: "Healthcare",
+                img: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&auto=format&fit=crop&q=80",
+                desc: "They take care of sick and injured people in hospitals and clinics.",
+                tools: "Stethoscope, Thermometer, Bandages, Medicine",
+                importance: "They keep community members healthy and safe when they feel unwell."
+            },
+            {
+                id: "firefighter",
+                title: "Firefighter",
+                category: "Emergency Services",
+                img: "https://images.unsplash.com/photo-1626025000007-94d3a0e66860?w=600&auto=format&fit=crop&q=80",
+                desc: "They put out dangerous fires and rescue people and animals in trouble.",
+                tools: "Fire Engine, Water Hose, Protective Helmet, Oxygen Mask",
+                importance: "They protect homes, buildings, and lives from emergencies."
+            },
+            {
+                id: "teacher",
+                title: "Teacher",
+                category: "Education",
+                img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=600&auto=format&fit=crop&q=80",
+                desc: "They help children learn reading, math, history, and life skills.",
+                tools: "Books, Whiteboard, Laptops, Art Supplies",
+                importance: "They prepare children to grow up knowledgeable and kind."
+            },
+            {
+                id: "garbage_collector",
+                title: "Waste Collector",
+                category: "Sanitation",
+                img: "https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&auto=format&fit=crop&q=80",
+                desc: "They collect rubbish and recycling from homes and streets.",
+                tools: "Recycling Truck, Heavy Gloves, Dustbin, High-Vis Vest",
+                importance: "They keep streets clean and protect our environment from pollution."
+            }
+        ];
+
+        const TOOL_MATCH_DATA = [
+            {
+                worker: "Firefighter",
+                correctTool: "Water Hose & Helmet",
+                options: ["Stethoscope & Bandage", "Water Hose & Helmet", "Whiteboard & Marker"],
+                img: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=400&auto=format&fit=crop&q=80"
+            },
+            {
+                worker: "Doctor",
+                correctTool: "Stethoscope & Thermometer",
+                options: ["Stethoscope & Thermometer", "Fire Truck & Ladder", "Heavy Trash Bin"],
+                img: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&auto=format&fit=crop&q=80"
+            },
+            {
+                worker: "Teacher",
+                correctTool: "Books & Whiteboard",
+                options: ["Fire Hose", "Books & Whiteboard", "Medical Syringe"],
+                img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&auto=format&fit=crop&q=80"
+            }
+        ];
+
+        const PRESENT_QUIZ = [
+            {
+                id: 1,
+                question: "Which worker helps you learn new skills and read books at school?",
+                options: ["Firefighter", "Teacher", "Garbage Collector"],
+                answer: 1,
+                hint: "They stand in front of the classroom!"
+            },
+            {
+                id: 2,
+                question: "Why are Garbage Collectors important to our community?",
+                options: [
+                    "They help cure sick pets.",
+                    "They clean our streets and take away trash.",
+                    "They teach us how to drive cars."
+                ],
+                answer: 1,
+                hint: "Think about what happens to your household trash!"
+            }
+        ];
+
+        const SENTENCE_BUILDER_DATA = [
+            {
+                id: 1,
+                scrambled: ["keeps", "safe.", "A", "firefighter", "community", "our"],
+                correct: "A firefighter keeps our community safe."
+            },
+            {
+                id: 2,
+                scrambled: ["helps", "learn.", "A", "students", "teacher"],
+                correct: "A teacher helps students learn."
+            }
+        ];
+
+
+        // --- SECTION 2 DATA (WEEKS 4-6: JOBS LONG AGO) ---
+        const PAST_PRESENT_COMPARE = [
+            {
+                title: "Mail Delivery",
+                pastImg: "https://images.unsplash.com/photo-1516245834210-c4c142787335?w=500&auto=format&fit=crop&q=80",
+                pastTitle: "Past: Horse & Foot Post",
+                pastDesc: "Postmen rode horses or walked long distances carrying handwritten paper letters.",
+                presentImg: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&auto=format&fit=crop&q=80",
+                presentTitle: "Present: Electric Van & Email",
+                presentDesc: "Mail is carried by delivery vans, and emails arrive instantly on computers."
+            },
+            {
+                title: "Farming & Agriculture",
+                pastImg: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=500&auto=format&fit=crop&q=80",
+                pastTitle: "Past: Animal Power & Hand Tools",
+                pastDesc: "Farmers used wooden plows pulled by oxen or horses to cultivate soil slowly.",
+                presentImg: "https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=500&auto=format&fit=crop&q=80",
+                presentTitle: "Present: Tractors & Drones",
+                presentDesc: "Modern farmers use GPS tractors and crop-monitoring drones."
+            }
+        ];
+
+        const ANCIENT_TOOLS = [
+            {
+                id: 1,
+                toolName: "Vintage Typewriter",
+                img: "https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=500&auto=format&fit=crop&q=80",
+                options: ["Secretary / Writer", "Blacksmith", "Fisherman"],
+                answer: 0,
+                fact: "Typewriters were used to print letters on paper before computers and printers were invented!"
+            },
+            {
+                id: 2,
+                toolName: "Street Oil Lamp & Pole",
+                img: "https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?w=500&auto=format&fit=crop&q=80",
+                options: ["Town Lamplighter", "Bus Driver", "Astronaut"],
+                answer: 0,
+                fact: "Before electric streetlights, Lamplighters walked through dark streets every evening with a long pole to light gas lamps!"
+            }
+        ];
+
+        const PAST_TRUE_FALSE = [
+            {
+                q: "Long ago, farmers used big electric tractors with GPS navigation.",
+                answer: false,
+                explanation: "False! Farmers long ago used animals like horses and oxen to pull plows."
+            },
+            {
+                q: "Technology has changed how workers communicate with each other.",
+                answer: true,
+                explanation: "True! Today we use mobile phones and computers instead of waiting weeks for paper mail."
+            }
+        ];
+
+        const FILL_BLANKS_DATA = {
+            sentence: "In the past, workers used simple {blank1} like horses and hand plows. As {blank2} changed, jobs became faster and safer. Today, workers use computers to serve our {blank3}.",
+            words: {
+                blank1: { correct: "tools", options: ["tools", "robots", "airplanes"] },
+                blank2: { correct: "technology", options: ["technology", "weather", "mountains"] },
+                blank3: { correct: "community", options: ["community", "jungle", "moon"] }
+            }
+        };
+
+
+        // --- SECTION 3 DATA (WEEKS 7-9: FUTURE JOBS) ---
+        const FUTURE_JOBS = [
+            {
+                title: "Drone Delivery Pilot",
+                img: "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?w=500&auto=format&fit=crop&q=80",
+                tools: "Flying Drones, Remote Controllers, AI Maps",
+                purpose: "Delivers emergency medical supplies and packages cleanly through the air."
+            },
+            {
+                title: "Solar & Clean Energy Engineer",
+                img: "https://images.unsplash.com/photo-1509391365360-2e959784a276?w=500&auto=format&fit=crop&q=80",
+                tools: "Solar Panels, Wind Turbines, Micro-chips",
+                purpose: "Builds clean energy systems to power our cities without polluting the planet."
+            },
+            {
+                title: "Robot Medical Assistant Specialist",
+                img: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&auto=format&fit=crop&q=80",
+                tools: "Robotic Arms, Code Tablets, 3D Scanners",
+                purpose: "Programs friendly helper-robots to assist doctors during operations."
+            }
+        ];
+
+        const FUTURE_POLLS = [
+            {
+                id: "poll1",
+                question: "Do you think flying drone buses will carry students to school in 50 years?",
+                options: ["Yes, for sure! 🚀", "No, we will use electric trains 🚆", "Maybe hoverboards instead! 🛹"]
+            },
+            {
+                id: "poll2",
+                question: "Which robot helper would you want most in your community?",
+                options: ["Park Trash Picker Robot 🤖", "School Homework Helper Robot 📚", "Chef Cooking Robot 🍕"]
+            }
+        ];
+
+        const FUTURE_VOCAB = [
+            { term: "Artificial Intelligence", desc: "Computer programs that can learn and solve tricky problems." },
+            { term: "Clean Energy", desc: "Power made from sunlight and wind that does not hurt Earth." },
+            { term: "Automation", desc: "Machines or robots doing repetitive jobs automatically." }
+        ];
+
+        // Global State variable
+        let currentScore = 0;
+
+        function addStar() {
+            currentScore += 1;
+            document.getElementById('star-count').innerText = currentScore;
+        }
+
+
+        // =========================================================================
+        // INITIALIZATION AND TAB SWITCHING LOGIC
+        // =========================================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSection1();
+            renderSection2();
+            renderSection3();
+        });
+
+        function switchSection(secId) {
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(secId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-teal-100');
+            });
+
+            const activeBtn = document.getElementById('btn-' + secId);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-teal-100');
+        }
+
+
+        // =========================================================================
+        // SECTION 1 RENDERERS & HANDLERS
+        // =========================================================================
+
+        function renderSection1() {
+            // Activity 1.1: Worker Cards
+            const grid1 = document.getElementById('worker-cards-grid');
+            grid1.innerHTML = PRESENT_WORKERS.map(w => `
+                <div onclick="openProfileModal('${w.id}')" class="bg-teal-50/60 hover:bg-teal-100/80 p-4 rounded-2xl border border-teal-200 card-bounce cursor-pointer text-center">
+                    <img src="${w.img}" alt="${w.title}" class="w-full h-36 object-cover rounded-xl mb-3 shadow-sm">
+                    <span class="text-[10px] font-bold text-teal-700 bg-teal-200/60 px-2 py-0.5 rounded-full uppercase tracking-wider">${w.category}</span>
+                    <h4 class="text-lg font-bold text-teal-900 mt-1">${w.title}</h4>
+                    <p class="text-xs text-gray-600 mt-1 line-clamp-2">${w.desc}</p>
+                    <button class="mt-3 text-xs font-bold text-teal-700 bg-white px-3 py-1.5 rounded-lg border border-teal-300 shadow-sm inline-flex items-center gap-1">
+                        View Profile <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            // Activity 1.2: Tool Matching
+            const toolGrid = document.getElementById('tool-match-container');
+            toolGrid.innerHTML = TOOL_MATCH_DATA.map((t, idx) => `
+                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 text-center">
+                    <img src="${t.img}" class="w-full h-32 object-cover rounded-xl mb-3">
+                    <h4 class="font-bold text-gray-800 text-base mb-1">Worker: ${t.worker}</h4>
+                    <p class="text-xs text-gray-500 mb-3">Which tool belongs to this worker?</p>
+                    <div class="space-y-2" id="tool-opts-${idx}">
+                        ${t.options.map(opt => `
+                            <button onclick="checkToolMatch(${idx}, '${opt.replace(/'/g, "\\'")}', '${t.correctTool.replace(/'/g, "\\'")}')" 
+                                class="tool-btn-${idx} w-full text-xs font-bold py-2 px-3 rounded-xl border border-gray-300 bg-white hover:bg-teal-50 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="tool-fb-${idx}" class="text-xs font-bold mt-2 hidden"></p>
+                </div>
+            `).join('');
+
+            // Activity 1.3: Quiz
+            const quizContainer = document.getElementById('present-quiz-container');
+            quizContainer.innerHTML = PRESENT_QUIZ.map((q, idx) => `
+                <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200">
+                    <p class="font-bold text-gray-800 text-base mb-3"><span class="text-teal-600">Q${idx + 1}:</span> ${q.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        ${q.options.map((opt, oIdx) => `
+                            <button onclick="checkPresentQuiz(${idx}, ${oIdx}, ${q.answer})" class="p-3 text-xs font-bold rounded-xl border border-gray-300 bg-white hover:bg-emerald-50 text-gray-700 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="pquiz-fb-${idx}" class="text-xs font-bold mt-3 hidden"></p>
+                </div>
+            `).join('');
+
+            // Activity 1.4: Sentence Unscramble
+            const sentContainer = document.getElementById('sentence-builder-container');
+            sentContainer.innerHTML = SENTENCE_BUILDER_DATA.map((s, idx) => `
+                <div class="bg-blue-50/50 p-5 rounded-2xl border border-blue-200">
+                    <p class="text-xs font-bold uppercase text-blue-800 mb-2">Unscramble Sentence #${idx + 1}</p>
+                    <!-- Display user constructed word stack -->
+                    <div id="user-words-${idx}" class="min-h-[48px] bg-white p-2 rounded-xl border-2 border-dashed border-blue-300 flex flex-wrap gap-2 items-center mb-3">
+                        <span class="text-xs text-gray-400 italic font-normal">Click words below to build sentence...</span>
+                    </div>
+                    <!-- Word Bank buttons -->
+                    <div id="bank-words-${idx}" class="flex flex-wrap gap-2">
+                        ${s.scrambled.map((w, wIdx) => `
+                            <button id="word-btn-${idx}-${wIdx}" onclick="pickWord(${idx}, '${w}', 'word-btn-${idx}-${wIdx}')" class="bg-blue-600 text-white font-bold text-xs px-3 py-1.5 rounded-lg shadow-sm hover:bg-blue-700 transition">
+                                ${w}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="flex items-center gap-3 mt-4">
+                        <button onclick="checkSentence(${idx}, '${s.correct}')" class="bg-emerald-600 text-white font-bold text-xs px-4 py-2 rounded-xl hover:bg-emerald-700 shadow transition">
+                            Check Answer
+                        </button>
+                        <button onclick="resetSentence(${idx})" class="bg-gray-200 text-gray-700 font-bold text-xs px-3 py-2 rounded-xl hover:bg-gray-300 transition">
+                            Reset
+                        </button>
+                        <span id="sent-fb-${idx}" class="text-xs font-bold"></span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Modal Helpers
+        function openProfileModal(id) {
+            const w = PRESENT_WORKERS.find(item => item.id === id);
+            if (!w) return;
+            document.getElementById('modal-img').src = w.img;
+            document.getElementById('modal-title').innerText = w.title;
+            document.getElementById('modal-role').innerText = w.category;
+            document.getElementById('modal-desc').innerText = w.desc;
+            document.getElementById('modal-tools').innerText = w.tools;
+            document.getElementById('modal-importance').innerText = w.importance;
+            document.getElementById('profile-modal').classList.remove('hidden');
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.add('hidden');
+        }
+
+        // Tool Match Checking
+        function checkToolMatch(idx, selected, correct) {
+            const fb = document.getElementById(`tool-fb-${idx}`);
+            if (selected === correct) {
+                fb.innerText = "🎉 Correct Tool! Great job!";
+                fb.className = "text-xs font-bold mt-2 text-emerald-600 animate-pop block";
+                addStar();
+            } else {
+                fb.innerText = "❌ Not quite right. Try another tool!";
+                fb.className = "text-xs font-bold mt-2 text-red-500 block";
+            }
+        }
+
+        // Quiz Checking
+        function checkPresentQuiz(qIdx, selectedIdx, correctIdx) {
+            const fb = document.getElementById(`pquiz-fb-${qIdx}`);
+            if (selectedIdx === correctIdx) {
+                fb.innerText = "🌟 Spot on! Excellent comprehension!";
+                fb.className = "text-xs font-bold mt-3 text-emerald-600 block animate-pop";
+                addStar();
+            } else {
+                fb.innerText = "💡 Hint: " + PRESENT_QUIZ[qIdx].hint;
+                fb.className = "text-xs font-bold mt-3 text-amber-600 block";
+            }
+        }
+
+        // Sentence Builder Helper State
+        const userSentenceWords = {};
+
+        function pickWord(sIdx, word, btnId) {
+            if (!userSentenceWords[sIdx]) userSentenceWords[sIdx] = [];
+            userSentenceWords[sIdx].push(word);
+
+            // Hide word button
+            document.getElementById(btnId).classList.add('invisible');
+
+            // Render user stack
+            const box = document.getElementById(`user-words-${sIdx}`);
+            box.innerHTML = userSentenceWords[sIdx].map(w => `
+                <span class="bg-blue-100 text-blue-900 font-bold text-xs px-2.5 py-1 rounded-md border border-blue-200">${w}</span>
+            `).join('');
+        }
+
+        function resetSentence(sIdx) {
+            userSentenceWords[sIdx] = [];
+            document.getElementById(`user-words-${sIdx}`).innerHTML = `<span class="text-xs text-gray-400 italic">Click words below to build sentence...</span>`;
+            document.querySelectorAll(`#bank-words-${sIdx} button`).forEach(btn => btn.classList.remove('invisible'));
+            document.getElementById(`sent-fb-${sIdx}`).innerText = "";
+        }
+
+        function checkSentence(sIdx, correctStr) {
+            const userStr = (userSentenceWords[sIdx] || []).join(' ');
+            const fb = document.getElementById(`sent-fb-${sIdx}`);
+            if (userStr === correctStr) {
+                fb.innerText = "🎉 Perfect Sentence!";
+                fb.className = "text-xs font-bold text-emerald-600 animate-pop";
+                addStar();
+            } else {
+                fb.innerText = "❌ Try rearranging the words!";
+                fb.className = "text-xs font-bold text-red-500";
+            }
+        }
+
+
+        // =========================================================================
+        // SECTION 2 RENDERERS & HANDLERS
+        // =========================================================================
+
+        function renderSection2() {
+            // Activity 2.1: Past vs Present
+            const pastGrid = document.getElementById('past-present-grid');
+            pastGrid.innerHTML = PAST_PRESENT_COMPARE.map(item => `
+                <div class="bg-amber-50/50 p-4 rounded-2xl border border-amber-200">
+                    <h4 class="font-extrabold text-amber-900 text-base text-center mb-3">${item.title}</h4>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-white p-3 rounded-xl border border-amber-200 shadow-sm text-center">
+                            <img src="${item.pastImg}" class="w-full h-28 object-cover rounded-lg mb-2">
+                            <p class="text-xs font-bold text-amber-900 mb-1">${item.pastTitle}</p>
+                            <p class="text-[11px] text-gray-600 leading-tight">${item.pastDesc}</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-teal-200 shadow-sm text-center">
+                            <img src="${item.presentImg}" class="w-full h-28 object-cover rounded-lg mb-2">
+                            <p class="text-xs font-bold text-teal-900 mb-1">${item.presentTitle}</p>
+                            <p class="text-[11px] text-gray-600 leading-tight">${item.presentDesc}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Activity 2.2: Ancient Tools
+            const ancientGrid = document.getElementById('ancient-tools-grid');
+            ancientGrid.innerHTML = ANCIENT_TOOLS.map((item, idx) => `
+                <div class="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm text-center">
+                    <img src="${item.img}" class="w-full h-40 object-cover rounded-xl mb-3">
+                    <h4 class="font-bold text-gray-800 mb-1">${item.toolName}</h4>
+                    <p class="text-xs text-gray-500 mb-3">Which historical worker used this?</p>
+                    <div class="grid grid-cols-1 gap-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="checkAncientTool(${idx}, ${oIdx}, ${item.answer})" class="p-2 text-xs font-bold rounded-xl border border-gray-300 hover:bg-amber-50 transition">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="ancient-fb-${idx}" class="text-xs font-bold mt-3 hidden"></p>
+                </div>
+            `).join('');
+
+            // Activity 2.3: True / False
+            const tfContainer = document.getElementById('tf-quiz-container');
+            tfContainer.innerHTML = PAST_TRUE_FALSE.map((item, idx) => `
+                <div class="bg-gray-50 p-4 rounded-2xl border border-gray-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <p class="text-xs md:text-sm font-bold text-gray-800">${item.q}</p>
+                    <div class="flex items-center gap-2">
+                        <button onclick="checkTF(${idx}, true)" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs px-4 py-2 rounded-xl transition">True</button>
+                        <button onclick="checkTF(${idx}, false)" class="bg-red-500 hover:bg-red-600 text-white font-bold text-xs px-4 py-2 rounded-xl transition">False</button>
+                    </div>
+                </div>
+                <p id="tf-fb-${idx}" class="text-xs font-bold px-2 hidden"></p>
+            `).join('');
+
+            // Activity 2.4: Fill in the Blanks
+            const fillBox = document.getElementById('fill-blanks-container');
+            fillBox.innerHTML = `
+                <p class="text-sm font-medium text-amber-950 leading-relaxed mb-4">
+                    "In the past, workers used simple 
+                    <select id="blank1" class="font-bold text-xs p-1 bg-white border border-amber-300 rounded-lg">
+                        <option value="">--select--</option>
+                        ${FILL_BLANKS_DATA.words.blank1.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                    </select>
+                    like horses and hand plows. As 
+                    <select id="blank2" class="font-bold text-xs p-1 bg-white border border-amber-300 rounded-lg">
+                        <option value="">--select--</option>
+                        ${FILL_BLANKS_DATA.words.blank2.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                    </select>
+                    changed, jobs became faster and safer. Today, workers use computers to serve our 
+                    <select id="blank3" class="font-bold text-xs p-1 bg-white border border-amber-300 rounded-lg">
+                        <option value="">--select--</option>
+                        ${FILL_BLANKS_DATA.words.blank3.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                    </select>."
+                </p>
+                <div class="flex items-center gap-3">
+                    <button onclick="checkFillBlanks()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2 rounded-xl transition">
+                        Check Detective Paragraph
+                    </button>
+                    <span id="fill-fb" class="text-xs font-bold"></span>
+                </div>
+            `;
+        }
+
+        function checkAncientTool(idx, selected, correct) {
+            const fb = document.getElementById(`ancient-fb-${idx}`);
+            if (selected === correct) {
+                fb.innerText = "✨ Correct Detective! " + ANCIENT_TOOLS[idx].fact;
+                fb.className = "text-xs font-bold mt-3 text-emerald-700 animate-pop block";
+                addStar();
+            } else {
+                fb.innerText = "❌ Incorrect! Try again.";
+                fb.className = "text-xs font-bold mt-3 text-red-500 block";
+            }
+        }
+
+        function checkTF(idx, userChoice) {
+            const fb = document.getElementById(`tf-fb-${idx}`);
+            if (userChoice === PAST_TRUE_FALSE[idx].answer) {
+                fb.innerText = "🎉 Correct! " + PAST_TRUE_FALSE[idx].explanation;
+                fb.className = "text-xs font-bold text-emerald-600 px-2 block animate-pop";
+                addStar();
+            } else {
+                fb.innerText = "❌ Oops! " + PAST_TRUE_FALSE[idx].explanation;
+                fb.className = "text-xs font-bold text-red-500 px-2 block";
+            }
+        }
+
+        function checkFillBlanks() {
+            const b1 = document.getElementById('blank1').value;
+            const b2 = document.getElementById('blank2').value;
+            const b3 = document.getElementById('blank3').value;
+            const fb = document.getElementById('fill-fb');
+
+            if (b1 === "tools" && b2 === "technology" && b3 === "community") {
+                fb.innerText = "🏆 Fantastic History Detective! Paragraph complete.";
+                fb.className = "text-xs font-bold text-emerald-600 animate-pop";
+                addStar();
+            } else {
+                fb.innerText = "❌ Some words are incorrect. Give it another try!";
+                fb.className = "text-xs font-bold text-red-500";
+            }
+        }
+
+
+        // =========================================================================
+        // SECTION 3 RENDERERS & HANDLERS
+        // =========================================================================
+
+        function renderSection3() {
+            // Activity 3.1: Future Gallery
+            const futGrid = document.getElementById('future-jobs-grid');
+            futGrid.innerHTML = FUTURE_JOBS.map(j => `
+                <div class="bg-purple-50/60 p-4 rounded-2xl border border-purple-200 card-bounce text-center">
+                    <img src="${j.img}" class="w-full h-36 object-cover rounded-xl mb-3">
+                    <h4 class="font-extrabold text-purple-900 text-base mb-1">${j.title}</h4>
+                    <p class="text-xs text-purple-700 font-semibold mb-2"><i class="fa-solid fa-screwdriver-wrench"></i> ${j.tools}</p>
+                    <p class="text-xs text-gray-600 leading-tight">${j.purpose}</p>
+                </div>
+            `).join('');
+
+            // Activity 3.3: Classroom Polls
+            const pollBox = document.getElementById('future-polls-container');
+            pollBox.innerHTML = FUTURE_POLLS.map((p, idx) => `
+                <div class="bg-purple-50/40 p-4 rounded-2xl border border-purple-200">
+                    <p class="font-bold text-purple-950 text-sm mb-3">${p.question}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        ${p.options.map((opt, oIdx) => `
+                            <button onclick="castVote(${idx}, ${oIdx})" class="poll-btn-${idx} bg-white border border-purple-300 font-bold text-xs p-3 rounded-xl hover:bg-purple-100 transition text-gray-700">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="poll-fb-${idx}" class="text-xs font-bold mt-2 text-purple-700 hidden"></p>
+                </div>
+            `).join('');
+
+            // Activity 3.4: Future Vocab
+            const vocabBox = document.getElementById('future-vocab-container');
+            vocabBox.innerHTML = FUTURE_VOCAB.map((v, idx) => `
+                <div class="bg-pink-50/50 p-4 rounded-2xl border border-pink-200 text-center">
+                    <span class="bg-pink-200 text-pink-900 font-extrabold text-[10px] uppercase px-2 py-0.5 rounded-full">Term #${idx+1}</span>
+                    <h4 class="font-bold text-pink-900 text-base mt-2">${v.term}</h4>
+                    <p class="text-xs text-gray-600 mt-2">${v.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // Generate Future Badge
+        function generateBadge(e) {
+            e.preventDefault();
+            const student = document.getElementById('badge-student').value;
+            const title = document.getElementById('badge-title').value;
+            const tools = document.getElementById('badge-tools').value;
+            const purpose = document.getElementById('badge-purpose').value;
+
+            document.getElementById('prev-student').innerText = student;
+            document.getElementById('prev-title').innerText = title;
+            document.getElementById('prev-tools').innerText = tools;
+            document.getElementById('prev-purpose').innerText = purpose;
+
+            document.getElementById('badge-placeholder').classList.add('hidden');
+            const preview = document.getElementById('badge-preview');
+            preview.classList.remove('hidden');
+            preview.classList.add('animate-pop');
+
+            addStar();
+        }
+
+        function castVote(pollIdx, optIdx) {
+            const fb = document.getElementById(`poll-fb-${pollIdx}`);
+            fb.innerText = "🗳️ Vote registered! Thank you for predicting the future!";
+            fb.classList.remove('hidden');
+
+            document.querySelectorAll(`.poll-btn-${pollIdx}`).forEach(btn => {
+                btn.classList.remove('bg-purple-200', 'border-purple-500');
+            });
+            event.target.classList.add('bg-purple-200', 'border-purple-500');
+        }
+    </script>
+</body>
+</html>
